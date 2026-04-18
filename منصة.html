@@ -1,0 +1,436 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الابتكار الرقمي</title>
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط Google (خط Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3b82f6', // أزرق
+                        secondary: '#1e40af', // أزرق داكن
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* تصميم مخصص لشريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- شريط التنقل (Header) -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- الشعار -->
+            <div class="text-2xl font-bold text-primary flex items-center gap-2 cursor-pointer" onclick="navigate('home')">
+                <i class="fa-solid fa-rocket"></i>
+                <span>رؤية رقمية</span>
+            </div>
+            
+            <!-- زر القائمة للهواتف -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-600 hover:text-primary text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- روابط التنقل (سطح المكتب) -->
+            <nav id="nav-links" class="hidden md:flex gap-6 font-semibold">
+                <a href="#" onclick="navigate('home')" class="nav-link text-primary hover:text-secondary transition" data-target="home">الرئيسية</a>
+                <a href="#" onclick="navigate('services')" class="nav-link text-slate-600 hover:text-primary transition" data-target="services">الخدمات والمنتجات</a>
+                <a href="#" onclick="navigate('contact')" class="nav-link text-slate-600 hover:text-primary transition" data-target="contact">اتصل بنا</a>
+            </nav>
+        </div>
+
+        <!-- قائمة الهواتف (مخفية افتراضياً) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="flex flex-col p-4 gap-4 font-semibold">
+                <a href="#" onclick="navigate('home')" class="nav-link-mobile text-primary" data-target="home">الرئيسية</a>
+                <a href="#" onclick="navigate('services')" class="nav-link-mobile text-slate-600" data-target="services">الخدمات والمنتجات</a>
+                <a href="#" onclick="navigate('contact')" class="nav-link-mobile text-slate-600" data-target="contact">اتصل بنا</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow container mx-auto px-4 py-8 relative">
+
+        <!-- ================= الصفحة الرئيسية ================= -->
+        <section id="home" class="page-section active">
+            <div class="flex flex-col-reverse md:flex-row items-center gap-12 bg-white rounded-3xl p-8 shadow-sm border border-slate-100 mt-4">
+                <div class="flex-1 text-center md:text-right">
+                    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight mb-6">
+                        نحن نساعدك على بناء <span class="text-primary">هويتك الرقمية</span> بنجاح
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        منصة "رؤية رقمية" هي شريكك الأمثل للتحول الرقمي. نقدم حلولاً متكاملة تشمل تصميم المواقع، تطوير التطبيقات، والتسويق الإلكتروني لضمان نمو أعمالك في العصر الرقمي.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <button onclick="navigate('services')" class="bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-xl transition shadow-lg shadow-blue-500/30">
+                            استكشف خدماتنا
+                        </button>
+                        <button onclick="navigate('contact')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-8 rounded-xl transition border border-slate-200">
+                            تواصل معنا
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-1 w-full max-w-md">
+                    <!-- استخدام SVG مضمن لتمثيل صورة البطل (Hero Image) -->
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-xl">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="300" x="50" y="50" rx="20" fill="#e2e8f0" />
+                        <rect width="360" height="200" x="70" y="70" rx="10" fill="white" />
+                        <circle cx="100" cy="90" r="8" fill="#ef4444" />
+                        <circle cx="125" cy="90" r="8" fill="#eab308" />
+                        <circle cx="150" cy="90" r="8" fill="#22c55e" />
+                        <path d="M100 130 h 200 v 80 h -200 z" fill="url(#grad1)" rx="5" />
+                        <circle cx="200" cy="170" r="30" fill="white" opacity="0.8" />
+                        <path d="M190 160 l 25 10 l -25 10 z" fill="#3b82f6" />
+                        <rect width="100" height="15" x="100" y="230" rx="5" fill="#cbd5e1" />
+                        <rect width="200" height="15" x="100" y="255" rx="5" fill="#e2e8f0" />
+                        <path d="M250 350 L200 400 L300 400 Z" fill="#94a3b8" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <div class="text-center p-6 bg-white rounded-2xl shadow-sm border border-slate-50 hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-blue-100 text-primary rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">نمو سريع</h3>
+                    <p class="text-slate-500 text-sm">استراتيجيات مصممة لتسريع نمو مبيعاتك وزيادة تفاعل عملائك.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-2xl shadow-sm border border-slate-50 hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-blue-100 text-primary rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">أمان وثقة</h3>
+                    <p class="text-slate-500 text-sm">نعتمد أحدث التقنيات لضمان أمان بياناتك وحماية منصاتك.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-2xl shadow-sm border border-slate-50 hover:shadow-md transition">
+                    <div class="w-16 h-16 bg-blue-100 text-primary rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">دعم فني 24/7</h3>
+                    <p class="text-slate-500 text-sm">فريقنا متواجد دائماً للرد على استفساراتك وحل أي مشكلة فوراً.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= صفحة الخدمات والمنتجات ================= -->
+        <section id="services" class="page-section">
+            <div class="text-center max-w-2xl mx-auto mb-12 mt-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">خدماتنا ومنتجاتنا</h2>
+                <p class="text-slate-600">اكتشف الكتالوج الخاص بنا، والذي يضم أفضل الحلول التقنية المصممة خصيصاً لتلبية احتياجات أعمالك.</p>
+            </div>
+
+            <!-- شبكة الخدمات (كتالوج) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- الخدمة 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <i class="fa-solid fa-laptop-code text-6xl text-white opacity-90"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-primary text-xs font-bold rounded-full mb-3">تطوير الويب</span>
+                        <h3 class="text-xl font-bold mb-2">تصميم وتطوير المواقع</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">نقوم بإنشاء مواقع إلكترونية سريعة، متجاوبة مع جميع الأجهزة، وتوفر تجربة مستخدم استثنائية لعملائك.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-4">
+                            <span class="font-bold text-lg text-slate-800">تبدأ من $299</span>
+                            <button onclick="navigate('contact')" class="text-primary font-bold hover:text-secondary flex items-center gap-1 text-sm">
+                                اطلب الآن <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الخدمة 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <i class="fa-solid fa-bullhorn text-6xl text-white opacity-90"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 bg-purple-100 text-purple-600 text-xs font-bold rounded-full mb-3">تسويق</span>
+                        <h3 class="text-xl font-bold mb-2">التسويق الرقمي</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">حملات تسويقية متكاملة على منصات التواصل الاجتماعي ومحركات البحث لزيادة المبيعات والوعي بعلامتك التجارية.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-4">
+                            <span class="font-bold text-lg text-slate-800">تبدأ من $150/شهر</span>
+                            <button onclick="navigate('contact')" class="text-primary font-bold hover:text-secondary flex items-center gap-1 text-sm">
+                                اطلب الآن <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الخدمة 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <i class="fa-solid fa-mobile-screen-button text-6xl text-white opacity-90"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-600 text-xs font-bold rounded-full mb-3">تطبيقات</span>
+                        <h3 class="text-xl font-bold mb-2">برمجة تطبيقات الجوال</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">تطوير تطبيقات أندرويد و iOS باستخدام أحدث التقنيات لربط أعمالك بعملائك في أي وقت ومكان.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-4">
+                            <span class="font-bold text-lg text-slate-800">تبدأ من $499</span>
+                            <button onclick="navigate('contact')" class="text-primary font-bold hover:text-secondary flex items-center gap-1 text-sm">
+                                اطلب الآن <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الخدمة 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="h-48 bg-slate-200 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                            <i class="fa-solid fa-pen-nib text-6xl text-white opacity-90"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full mb-3">تصميم</span>
+                        <h3 class="text-xl font-bold mb-2">تصميم الهوية البصرية</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">ابتكار شعار (Logo) وهوية بصرية كاملة تعكس احترافية شركتك وتميزها عن المنافسين.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-4">
+                            <span class="font-bold text-lg text-slate-800">تبدأ من $99</span>
+                            <button onclick="navigate('contact')" class="text-primary font-bold hover:text-secondary flex items-center gap-1 text-sm">
+                                اطلب الآن <i class="fa-solid fa-arrow-left text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= صفحة اتصل بنا / نموذج ================= -->
+        <section id="contact" class="page-section">
+            <div class="max-w-5xl mx-auto mt-8 bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden">
+                <div class="flex flex-col md:flex-row">
+                    
+                    <!-- معلومات الاتصال -->
+                    <div class="md:w-2/5 bg-gradient-to-br from-primary to-secondary p-10 text-white flex flex-col justify-between relative overflow-hidden">
+                        <!-- زخرفة خلفية -->
+                        <div class="absolute -top-24 -right-24 w-48 h-48 bg-white opacity-10 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-white opacity-10 rounded-full blur-2xl"></div>
+                        
+                        <div class="relative z-10">
+                            <h2 class="text-3xl font-bold mb-2">لنبقَ على تواصل</h2>
+                            <p class="text-blue-100 mb-10 text-sm">هل لديك مشروع قادم؟ نحن هنا للاستماع والمساعدة في تحقيق أهدافك.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-blue-500/30 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm mb-1">المقر الرئيسي</h4>
+                                        <p class="text-blue-100 text-sm">123 شارع الابتكار، حي الأعمال<br>الجزائر العاصمة</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-blue-500/30 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm mb-1">رقم الهاتف</h4>
+                                        <p class="text-blue-100 text-sm" dir="ltr">+213 (0) 555 123 456</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-full bg-blue-500/30 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm mb-1">البريد الإلكتروني</h4>
+                                        <p class="text-blue-100 text-sm">contact@digitalvision.dz</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 mt-12">
+                            <h4 class="font-bold mb-4 text-sm">تابعنا على الشبكات الاجتماعية</h4>
+                            <div class="flex gap-3">
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نموذج الاتصال -->
+                    <div class="md:w-3/5 p-10">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6">أرسل لنا رسالة</h3>
+                        <form id="contactForm" onsubmit="submitForm(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-600 mb-2">الاسم الكامل *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50" placeholder="محمد أحمد">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-600 mb-2">البريد الإلكتروني *</label>
+                                    <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50" placeholder="email@example.com">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold text-slate-600 mb-2">الخدمة المطلوبة</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50">
+                                    <option>استفسار عام</option>
+                                    <option>تصميم وتطوير المواقع</option>
+                                    <option>التسويق الرقمي</option>
+                                    <option>تطبيقات الجوال</option>
+                                    <option>تصميم الهوية البصرية</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-sm font-semibold text-slate-600 mb-2">رسالتك *</label>
+                                <textarea required rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50 resize-none" placeholder="اكتب تفاصيل مشروعك أو استفسارك هنا..."></textarea>
+                            </div>
+
+                            <!-- رسالة نجاح الإرسال (مخفية) -->
+                            <div id="success-msg" class="hidden bg-green-50 text-green-700 border border-green-200 rounded-xl p-4 mb-6 flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-xl"></i>
+                                <div>
+                                    <h4 class="font-bold text-sm">تم الإرسال بنجاح!</h4>
+                                    <p class="text-xs">سنتواصل معك في أقرب وقت ممكن.</p>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary hover:bg-secondary text-white font-bold py-4 rounded-xl transition shadow-lg shadow-blue-500/30 flex justify-center items-center gap-2">
+                                <span>إرسال الرسالة</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="text-xl font-bold text-white flex items-center justify-center gap-2 mb-4">
+                <i class="fa-solid fa-rocket text-primary"></i>
+                <span>رؤية رقمية</span>
+            </div>
+            <p class="mb-4 text-sm">منصتك الأولى للحلول الرقمية المتكاملة.</p>
+            <p class="text-xs">&copy; 2026 جميع الحقوق محفوظة لـ رؤية رقمية. مشروع تطبيقي.</p>
+        </div>
+    </footer>
+
+    <!-- سكربتات التحكم بالتنقل والنموذج -->
+    <script>
+        // دالة التنقل بين الصفحات (محاكاة الصفحات المتعددة)
+        function navigate(pageId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إظهار القسم المطلوب
+            document.getElementById(pageId).classList.add('active');
+
+            // تحديث حالة الروابط (تغيير اللون للرابط النشط)
+            document.querySelectorAll('.nav-link, .nav-link-mobile').forEach(link => {
+                if(link.getAttribute('data-target') === pageId) {
+                    link.classList.remove('text-slate-600');
+                    link.classList.add('text-primary');
+                } else {
+                    link.classList.remove('text-primary');
+                    link.classList.add('text-slate-600');
+                }
+            });
+
+            // إغلاق قائمة الجوال إذا كانت مفتوحة
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // التمرير لأعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // التحكم بزر قائمة الهواتف المحمولة
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // محاكاة إرسال النموذج
+        function submitForm(event) {
+            event.preventDefault(); // منع إعادة تحميل الصفحة
+            
+            // إظهار رسالة النجاح
+            const successMsg = document.getElementById('success-msg');
+            successMsg.classList.remove('hidden');
+            
+            // إعادة تعيين الحقول
+            document.getElementById('contactForm').reset();
+            
+            // إخفاء الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
+
+```
